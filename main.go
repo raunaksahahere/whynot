@@ -512,7 +512,7 @@ func investigate(good, bad Snapshot, x explainFlags) int {
 		fmt.Fprint(os.Stderr, "\r\033[K")
 	}
 	if x.json {
-		printJSON(rep.answer())
+		printJSON(rep.answer(bad.ExitCode, bad.Stderr))
 	} else {
 		p.report(rep, bad.ExitCode, bad.Stderr)
 		p.about(rep.About)

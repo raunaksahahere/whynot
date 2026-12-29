@@ -582,6 +582,27 @@ func (p printer) report(r Report, recordedExit int, recordedErr string) {
 	case "stopped":
 		p.f("Stopped after %d runs.\n", r.Runs)
 	}
+	if c := r.reportClue(recordedExit, recordedErr); c != "" {
+		p.f("\nA clue, not proven: %s\n", c)
+	}
+	for i, s := range r.Odd {
+		if i == 0 {
+			p.f("\nNot proven, but look at this:\n")
+		}
+		p.f("  %s\n", clean(s, 300))
+	}
+	if r.Script != "" {
+		p.f("\nTo find common mistakes in the script:  shellcheck %s\n", clean(shellQuote(r.Script), 300))
+	}
+	p.untested(r.Untested)
+	p.unchecked(r.Unchecked)
+}
+
+// Keep unproven hints separate from the causes established by test runs.
+func (r Report) reportClue(recordedExit int, recordedErr string) string {
+	if r.Status == "found" || r.Status == "needs-input" || r.works(recordedExit) {
+		return ""
+	}
 	c := ""
 	if f := newFailing(r.Failed, r.Failure.Code); r.Status == "bad-passes" { // it only failed when it was recorded
 		f.code = recordedExit
@@ -598,20 +619,7 @@ func (p printer) report(r Report, recordedExit int, recordedErr string) {
 			c = localeWarningClue(r.Failure.Output)
 		}
 	}
-	if c != "" {
-		p.f("\nA clue, not proven: %s\n", c)
-	}
-	for i, s := range r.Odd {
-		if i == 0 {
-			p.f("\nNot proven, but look at this:\n")
-		}
-		p.f("  %s\n", clean(s, 300))
-	}
-	if r.Script != "" {
-		p.f("\nTo find common mistakes in the script:  shellcheck %s\n", clean(shellQuote(r.Script), 300))
-	}
-	p.untested(r.Untested)
-	p.unchecked(r.Unchecked)
+	return c
 }
 
 func runs(n int) string {

@@ -6,6 +6,7 @@ a minor version may change how commands behave.
 ## Unreleased
 
 ### Added
+- JSON reports include an unproven `clue` and a list of `odd_characters` in the script.
 - Clues for Python `UnicodeEncodeError: 'ascii' codec` errors and shell
   `setlocale` warnings, leading with `LC_ALL` updates or unsetting `LC_ALL`
   and keeping warnings from hiding more specific clues such as a missing

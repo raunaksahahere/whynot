@@ -358,7 +358,7 @@ func FuzzRecording(f *testing.F) {
 						pr.report(r, 1, output)
 					}
 				}
-				_ = r.answer()
+				_ = r.answer(1, output)
 			}
 		}
 		_, _ = crontabLine(output, "vixie")

@@ -79,6 +79,23 @@ func TestJSON(t *testing.T) {
 	if strings.Contains(out, "hunter2") {
 		t.Error("secret printed")
 	}
+	if a.Clue != "" || a.OddCharacters == nil || len(a.OddCharacters) != 0 {
+		t.Errorf("expected no hints: %s", out)
+	}
+
+	b.write("missing.sh", "#!/bin/sh\necho –l > logs/out.txt\n")
+	out, code = b.whynot(side{}, "cron", "--yes", "--json", "--", "./missing.sh")
+	var missing jsonAnswer
+	if err := json.Unmarshal([]byte(out), &missing); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if code != 3 || !strings.Contains(missing.Clue, "no folder `logs`") || len(missing.Causes) != 0 {
+		t.Errorf("expected an unproven clue: %s", out)
+	}
+	if odd := missing.OddCharacters; len(odd) != 1 || !strings.Contains(odd[0], "line 2 has a long dash") {
+		t.Errorf("expected a long dash warning: %s", out)
+	}
+
 	b.whynot(side{}, "record", "--", "true")
 	out, _ = b.whynot(side{}, "list", "--json")
 	var l []jsonRecording

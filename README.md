@@ -234,6 +234,8 @@ shell, the time zone, whether there is a terminal, umask, and the open-file limi
 
 Add `--yes` to skip the question and `--json` for output a program can read. In
 `--json`, `setup_notes` holds what whynot had to assume about cron or ssh here.
+The `clue` string and `odd_characters` list give unproven hints, separate from
+`causes`. They are `""` and `[]` when there are no hints.
 
 | Exit code | `cron`, `ci`, `ssh` | `explain` |
 | --- | --- | --- |
