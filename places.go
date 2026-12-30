@@ -213,6 +213,9 @@ func cmdPlace(place string, args []string) int {
 	switch place {
 	case "cron":
 		bad.Context, about = cronContext(good.Context, here)
+		if kind.name != "busybox" && *script == "" && strings.Contains(good.Context.command(), "%") {
+			about = append(about, `cron treats % as a line break. Write \% in your crontab.`)
+		}
 		bad.Place = "cron"
 	case "ci":
 		bad.Context, bad.Place = ciContext(good.Context), "clean-ci"
@@ -224,9 +227,6 @@ func cmdPlace(place string, args []string) int {
 	code := investigate(good, bad, x)
 	if x.cut != nil && code == 0 && !x.list {
 		return 1 // cron does not run all of it, even if nothing reports an error
-	}
-	if place == "cron" && kind.name != "busybox" && !x.json && *script == "" && strings.Contains(good.Context.command(), "%") {
-		fmt.Println(`Also: cron treats % as a line break. Write \% in your crontab.`)
 	}
 	return code
 }

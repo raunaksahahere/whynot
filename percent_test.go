@@ -45,6 +45,30 @@ func TestOtherCronsReadPercent(t *testing.T) {
 	}
 }
 
+func TestCronPercentWarning(t *testing.T) {
+	t.Parallel()
+	b := newBox(t)
+	const warning = "cron treats % as a line break"
+	want := 1
+	if thisSystem().cron().name == "busybox" {
+		want = 0
+	}
+	out, exit := b.whynot(side{}, "cron", "--yes", "--", "date", "+%Y")
+	if exit != 0 || strings.Count(out, warning) != want {
+		t.Errorf("cron: exit %d\n%s", exit, out)
+	}
+	for place, count := range map[string]int{"cron": want, "ci": 0} {
+		out, exit := b.whynot(side{}, place, "--yes", "--json", "--", "date", "+%Y")
+		var a jsonAnswer
+		if err := json.Unmarshal([]byte(out), &a); err != nil || exit != 0 {
+			t.Fatalf("%s: exit %d, %v\n%s", place, exit, err, out)
+		}
+		if strings.Count(strings.Join(a.About, "\n"), warning) != count || a.Cut != nil {
+			t.Errorf("%s: %s", place, out)
+		}
+	}
+}
+
 func TestCronCutsAtPercent(t *testing.T) {
 	t.Parallel()
 	if thisSystem().cron().name == "busybox" {

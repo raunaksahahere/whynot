@@ -5,7 +5,16 @@ a minor version may change how commands behave.
 
 ## Unreleased
 
+### Fixed
+- `whynot cron --json` includes the warning about `%` in `setup_notes` when
+  you pass a command directly. BusyBox cron has no such warning.
+  Fixed by Muhammad Usama (@MUHAMMADUSAMA64874) in #100.
+
 ### Added
+- A clue when a program may be damaged or built for another processor or
+  operating system (by @SuNeK9).
+- The GitHub Action exposes `exit-code` and `clue` for later steps.
+  `whynot summary --clue-file FILE` also saves the clue separately (by @sam2900).
 - JSON reports include an unproven `clue` and a list of `odd_characters` in the script
   (@raunaksahahere).
 - Clues for Python `UnicodeEncodeError: 'ascii' codec` errors and shell
