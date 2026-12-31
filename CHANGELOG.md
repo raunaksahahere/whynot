@@ -6,11 +6,15 @@ a minor version may change how commands behave.
 ## Unreleased
 
 ### Fixed
+- `diff` and `--list` now show differences in host name, operating system
+  and processor (#98).
 - `whynot cron --json` includes the warning about `%` in `setup_notes` when
   you pass a command directly. BusyBox cron has no such warning.
   Fixed by Muhammad Usama (@MUHAMMADUSAMA64874) in #100.
 
 ### Added
+- Clues for missing Python and Node packages, including scoped Node packages.
+  Thanks to @tanishkavg08-ui, in #144.
 - A clue when a program may be damaged or built for another processor or
   operating system (by @SuNeK9).
 - The GitHub Action exposes `exit-code` and `clue` for later steps.
@@ -21,6 +25,11 @@ a minor version may change how commands behave.
   `setlocale` warnings, leading with `LC_ALL` updates or unsetting `LC_ALL`
   and keeping warnings from hiding more specific clues such as a missing
   program. Thanks to Rishi Yadav (@Rishi9105), in #142.
+
+### Fixed
+- Shell values with octal escapes now round-trip when the escaped byte is
+  followed by a digit (by @Aditya-ha11).
+- Shell values beginning with `=` are quoted safely for Zsh.
 
 ## 0.7.0 - 2026-12-28
 

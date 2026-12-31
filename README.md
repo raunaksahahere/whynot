@@ -101,6 +101,9 @@ whynot env -o ci.json            # there
 whynot diff ci.json              # here
 ```
 
+Both `diff` and `--list` show a `machine` line when the host name, operating
+system or processor differs.
+
 Or put `whynot env` at the top of a CI job to print its setup, with secrets hidden.
 
 **The command asks a question?** Nobody can answer it in cron or CI, and whynot
@@ -130,6 +133,8 @@ If it passes, nothing changes. If it fails, the step fails with the same exit
 code, and the job's summary page shows the end of the output and a likely
 cause. With one failing run there is no proof, so it is labeled a clue.
 For example, if `timeout` or `nohup` cannot find a program, the clue names it.
+It also recognizes missing Python and Node packages. For Python, check which
+interpreter ran the command. Node file paths such as `./config` are ignored.
 
 **The command runs once.** The action never uses `explain` or `cron`, so it is
 safe for a deploy.
